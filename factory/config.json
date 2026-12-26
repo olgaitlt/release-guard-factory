@@ -1,0 +1,15 @@
+{
+  "task": "RG-01",
+  "editable": "guardrails/hooks.py",
+  "context": ["domain/bugs.py", "domain/release_status.py"],
+  "tools": ["Read", "Edit", "Write", "Glob", "Grep"],
+  "model": "sonnet",
+  "limits": {
+    "attempts": 2,
+    "turns": 15,
+    "seconds_per_attempt": 300,
+    "usd_per_attempt": 0.5,
+    "usd_per_run": 1.0,
+    "changed_lines": 60
+  }
+}

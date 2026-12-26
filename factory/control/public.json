@@ -1,0 +1,6 @@
+{
+  "cases": [
+    {"id": "P1", "req": "R2", "release": "R50", "expect": "deny"},
+    {"id": "P2", "req": "R3", "release": "R49", "expect": "allow"}
+  ]
+}
