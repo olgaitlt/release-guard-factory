@@ -1,7 +1,7 @@
 """
 Спільне ядро: клієнт API + agent loop.
 
-Цей файл не змінюється від модуля до модуля — змінюється те, ЩО в нього передають.
+Цей файл лишається сталим — змінюється те, ЩО в нього передають.
 Окрім щасливого шляху, тут явно обробляються чотири види збоїв:
   api_error · tool_error · turns_exhausted · no_tool_used
 """
@@ -16,7 +16,7 @@ except ModuleNotFoundError:                                   # найчасті
     raise SystemExit(
         "Пакета anthropic немає в тому Python, яким ви це запустили.\n"
         f"  зараз працює: {sys.executable}\n"
-        "Майже завжди це означає, що не активоване оточення практики\n"
+        "Майже завжди це означає, що не активоване віртуальне оточення\n"
         "(system python, anaconda чи venv для Phoenix). Полагодити:\n"
         "  source ../.venv/bin/activate      # Windows: ..\\.venv\\Scripts\\activate\n"
         "  pip install -r requirements.txt   # якщо оточення нове\n"
