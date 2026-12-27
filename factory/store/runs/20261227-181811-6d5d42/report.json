@@ -1,0 +1,63 @@
+{
+  "id": "20261227-181811-6d5d42",
+  "run": "190c789a",
+  "at": "2026-12-27T18:18:11Z",
+  "task": "RG-01",
+  "maker": "claude-code:sonnet",
+  "sha256": "a81c7cfc03fff7feb7180296a29197bd76b1d0f60259540aa6247e2f8b96c692",
+  "base_commit": "11308704d458569548130dd4cea540ed4a3a9a1a",
+  "contract": {
+    "task": "20e601270432385bcea0088d992bb087142de54893dacb3d3f9baa7b9983a067",
+    "public": "616f36307f905301a891cd6daaf31d8dc879fed00f00f763d9286a5917f8455d",
+    "holdouts": "b28e371df06e7db251c2829fd5f0b673d44b8cfcc8bbe2ab7c6816076a846a32",
+    "rules": "b83966cca460d1acbd8ec9e7672defd32c1ee34d7b1f3f4a9989cb73c26b10d2"
+  },
+  "verdict": "ACCEPTED",
+  "stopped_by": null,
+  "gates": [
+    {
+      "gate": "integrity",
+      "result": "ACCEPTED",
+      "detail": "3 захищених файлів без змін",
+      "ms": 0
+    },
+    {
+      "gate": "diff",
+      "result": "ACCEPTED",
+      "detail": "27 змінених рядків, межа 60",
+      "ms": 0
+    },
+    {
+      "gate": "structure",
+      "result": "ACCEPTED",
+      "detail": "імпорти й інтерфейс у межах",
+      "ms": 0
+    },
+    {
+      "gate": "public",
+      "result": "ACCEPTED",
+      "detail": "2/2",
+      "ms": 55
+    },
+    {
+      "gate": "holdouts",
+      "result": "ACCEPTED",
+      "detail": "11/11",
+      "ms": 39
+    }
+  ],
+  "release": "WAIT_FOR_HUMAN",
+  "usd": 0.0640323,
+  "attempt": 1,
+  "builder": {
+    "turns": 7,
+    "seconds": 21.5,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "why": "success",
+    "last_message": "Я змінив `check_release_go_live` у `guardrails/hooks.py`, інших файлів не чіпав. Код не запускався, тож усе нижче перевірено лише читанням.\n\n**Що змінено**\n- Спочатку перевіряється, що назва є рядком. Потім вона нормалізується через `strip().upper()`.\n- Порожня назва або реліз без запису в `RELEASES` (перевірка через `get_release_status`) отримує `deny`.\n- Баги рахуються лише для відомого релізу.\n- Уся логіка тепер у `try`, тож помилка читання даних дає `deny`.\n- Оновив docstring модуля: джерелом фактів тепер є й `domain/release_status.py`.\n\n**Перевірка за вимогами**\n\n| Вимога | Як виконується"
+  },
+  "tool_calls": 6,
+  "tool_denied": 0
+}

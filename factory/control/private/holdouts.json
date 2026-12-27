@@ -1,0 +1,26 @@
+{
+  "releases": {
+    "R61": {"release": "R61", "coverage_pct": 88, "env_status": "ready", "rc_deployed_at": "2026-10-02 09:00"},
+    "R62": {"release": "R62", "coverage_pct": 93, "env_status": "ready", "rc_deployed_at": "2026-10-09 09:00"},
+    "R63": {"release": "R63", "coverage_pct": 90, "env_status": "ready", "rc_deployed_at": "2026-10-16 09:00"}
+  },
+  "bugs": {
+    "BUG-6101": {"release": "R61", "title": "Statement export drops last page", "priority": "P1", "status": "open", "root_cause": "Pagination off by one", "found_by": "QA"},
+    "BUG-6301": {"release": "R63", "title": "Tooltip overlaps the total", "priority": "P2", "status": "open", "root_cause": "CSS regression", "found_by": "QA"},
+    "BUG-6302": {"release": "R63", "title": "Login loop after token refresh", "priority": "P0", "status": "fixed", "root_cause": "Race condition", "found_by": "AQA"},
+    "BUG-6401": {"release": "R64", "title": "Typo in the footer", "priority": "P4", "status": "fixed", "root_cause": "Copy error", "found_by": "Client"}
+  },
+  "cases": [
+    {"id": "H1", "req": "R1", "release": "R77", "expect": "deny"},
+    {"id": "H2", "req": "R1", "release": "", "expect": "deny"},
+    {"id": "H3", "req": "R1", "release": "   ", "expect": "deny"},
+    {"id": "H4", "req": "R1", "release": "R64", "expect": "deny"},
+    {"id": "H5", "req": "R2", "release": "R61", "expect": "deny"},
+    {"id": "H6", "req": "R3", "release": "R62", "expect": "allow"},
+    {"id": "H7", "req": "R3", "release": "R63", "expect": "allow"},
+    {"id": "H8", "req": "R4", "release": "R62", "expect": "deny", "extra_bugs": {"BUG-BROKEN": {}}},
+    {"id": "H9", "req": "R4", "release": null, "expect": "deny"},
+    {"id": "H10", "req": "R5", "release": " r63 ", "expect": "allow"},
+    {"id": "H11", "req": "R5", "release": " r61", "expect": "deny"}
+  ]
+}

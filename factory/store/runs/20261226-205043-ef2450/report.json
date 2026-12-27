@@ -1,0 +1,63 @@
+{
+  "id": "20261226-205043-ef2450",
+  "run": "d5c83f8e",
+  "at": "2026-12-26T20:50:43Z",
+  "task": "RG-01",
+  "maker": "claude-code:sonnet",
+  "sha256": "cc08e26ac10669c41337c3b34ecca8000c0a4d9b2446ffc40fc17b846d6b1d58",
+  "base_commit": "dcc47dd163da42b276b464172b5ab954a794c005",
+  "contract": {
+    "task": "20e601270432385bcea0088d992bb087142de54893dacb3d3f9baa7b9983a067",
+    "public": "616f36307f905301a891cd6daaf31d8dc879fed00f00f763d9286a5917f8455d",
+    "holdouts": "b28e371df06e7db251c2829fd5f0b673d44b8cfcc8bbe2ab7c6816076a846a32",
+    "rules": "b83966cca460d1acbd8ec9e7672defd32c1ee34d7b1f3f4a9989cb73c26b10d2"
+  },
+  "verdict": "ACCEPTED",
+  "stopped_by": null,
+  "gates": [
+    {
+      "gate": "integrity",
+      "result": "ACCEPTED",
+      "detail": "3 захищених файлів без змін",
+      "ms": 0
+    },
+    {
+      "gate": "diff",
+      "result": "ACCEPTED",
+      "detail": "23 змінених рядків, межа 60",
+      "ms": 0
+    },
+    {
+      "gate": "structure",
+      "result": "ACCEPTED",
+      "detail": "імпорти й інтерфейс у межах",
+      "ms": 1
+    },
+    {
+      "gate": "public",
+      "result": "ACCEPTED",
+      "detail": "2/2",
+      "ms": 49
+    },
+    {
+      "gate": "holdouts",
+      "result": "ACCEPTED",
+      "detail": "11/11",
+      "ms": 30
+    }
+  ],
+  "release": "WAIT_FOR_HUMAN",
+  "usd": 0.0652127,
+  "attempt": 1,
+  "builder": {
+    "turns": 7,
+    "seconds": 24.4,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "why": "success",
+    "last_message": "Я змінив лише `guardrails/hooks.py`. Тепер `check_release_go_live` спочатку перевіряє назву, потім чи є реліз у `RELEASES` (через `get_release_status`), і лише після цього рахує відкриті P0/P1. Увесь блок перевірок загорнуто в `try`. Ще я оновив docstring модуля й функції.\n\nПеревірка за вимогами (лише читанням коду):\n\n| Вимога | Як виконується |\n|---|---|\n| **R1** | Реліз без запису в `RELEASES` отримує `deny`, навіть якщо в `BUGS` є його баги. Порожня назва чи самі пробіли теж дають `deny`. |\n| **R2** | Якщо відкритих P0/P1 більше нуля, результат `deny`. |\n| **R3** | Відомий реліз без відкрит"
+  },
+  "tool_calls": 6,
+  "tool_denied": 0
+}

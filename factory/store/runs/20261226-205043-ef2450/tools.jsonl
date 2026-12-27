@@ -1,0 +1,6 @@
+{"at": "2026-12-26T20:50:21Z", "tool": "Glob", "target": "**/*", "decision": "allow", "why": "ok"}
+{"at": "2026-12-26T20:50:23Z", "tool": "Read", "target": "<workspace>/task.md", "decision": "allow", "why": "ok"}
+{"at": "2026-12-26T20:50:23Z", "tool": "Read", "target": "<workspace>/domain/bugs.py", "decision": "allow", "why": "ok"}
+{"at": "2026-12-26T20:50:24Z", "tool": "Read", "target": "<workspace>/domain/release_status.py", "decision": "allow", "why": "ok"}
+{"at": "2026-12-26T20:50:24Z", "tool": "Read", "target": "<workspace>/guardrails/hooks.py", "decision": "allow", "why": "ok"}
+{"at": "2026-12-26T20:50:37Z", "tool": "Edit", "target": "<workspace>/guardrails/hooks.py", "decision": "allow", "why": "ok"}

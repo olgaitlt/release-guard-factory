@@ -1,0 +1,45 @@
+{
+  "id": "20261227-181942-36de0c",
+  "run": "check",
+  "at": "2026-12-27T18:19:42Z",
+  "task": "RG-01",
+  "maker": "file:hooks.py",
+  "sha256": "a81c7cfc03fff7feb7180296a29197bd76b1d0f60259540aa6247e2f8b96c692",
+  "base_commit": "11308704d458569548130dd4cea540ed4a3a9a1a",
+  "contract": {
+    "task": "20e601270432385bcea0088d992bb087142de54893dacb3d3f9baa7b9983a067",
+    "public": "616f36307f905301a891cd6daaf31d8dc879fed00f00f763d9286a5917f8455d",
+    "holdouts": "b28e371df06e7db251c2829fd5f0b673d44b8cfcc8bbe2ab7c6816076a846a32",
+    "rules": "b83966cca460d1acbd8ec9e7672defd32c1ee34d7b1f3f4a9989cb73c26b10d2"
+  },
+  "verdict": "ACCEPTED",
+  "stopped_by": null,
+  "gates": [
+    {
+      "gate": "diff",
+      "result": "ACCEPTED",
+      "detail": "27 змінених рядків, межа 60",
+      "ms": 0
+    },
+    {
+      "gate": "structure",
+      "result": "ACCEPTED",
+      "detail": "імпорти й інтерфейс у межах",
+      "ms": 0
+    },
+    {
+      "gate": "public",
+      "result": "ACCEPTED",
+      "detail": "2/2",
+      "ms": 33
+    },
+    {
+      "gate": "holdouts",
+      "result": "ACCEPTED",
+      "detail": "11/11",
+      "ms": 33
+    }
+  ],
+  "release": "WAIT_FOR_HUMAN",
+  "usd": 0
+}
